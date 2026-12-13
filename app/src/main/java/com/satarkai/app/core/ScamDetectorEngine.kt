@@ -27,9 +27,7 @@ object ScamDetectorEngine {
             labelHi = "खाता बंद होने की धमकी / जल्दबाजी",
             category = "urgency",
             weight = 28,
-            regex = Regex(
-                "(?i)(account\s+(will\s+be\s+)?(blocked|suspended|deactivated|frozen)|within\s+\d+\s*(hours?|hrs?|mins?)|disconnect(ed)?\s+tonight|aaj\s+raat\s+kat\s+jayega|khata\s+band\s+ho\s+jayega|turant\s+update|immediately|digital\s+arrest)"
-            )
+            regex = Regex("""(?i)(account\s+(will\s+be\s+)?(blocked|suspended|deactivated|frozen)|within\s+\d+\s*(hours?|hrs?|mins?)|disconnect(ed)?\s+tonight|aaj\s+raat\s+kat\s+jayega|khata\s+band\s+ho\s+jayega|turant\s+update|immediately|digital\s+arrest)""")
         ),
         RuleSpec(
             id = "kyc_lure",
@@ -37,7 +35,7 @@ object ScamDetectorEngine {
             labelHi = "नकली KYC / PAN / आधार अपडेट झांसा",
             category = "impersonation",
             weight = 26,
-            regex = Regex("(?i)(update\s+(your\s+)?kyc|kyc\s+(expired|pending|suspended|update)|pan\s+card\s+update|aadhaar\s+deactivated|kyc\s+update\s+karein)")
+            regex = Regex("""(?i)(update\s+(your\s+)?kyc|kyc\s+(expired|pending|suspended|update)|pan\s+card\s+update|aadhaar\s+deactivated|kyc\s+update\s+karein)""")
         ),
         RuleSpec(
             id = "upi_collect_trap",
@@ -45,7 +43,7 @@ object ScamDetectorEngine {
             labelHi = "UPI PIN डालकर पैसे पाने का झांसा",
             category = "financial",
             weight = 34,
-            regex = Regex("(?i)((enter|share|daalkar)\s+(your\s+)?upi\s*pin|approve\s+collect\s+request|receive\s+.*cashback|cashback\s+.*upi\s*pin|paise\s+prapt\s+karein)")
+            regex = Regex("""(?i)((enter|share|daalkar)\s+(your\s+)?upi\s*pin|approve\s+collect\s+request|receive\s+.*cashback|cashback\s+.*upi\s*pin|paise\s+prapt\s+karein)""")
         ),
         RuleSpec(
             id = "credential_harvest",
@@ -53,7 +51,7 @@ object ScamDetectorEngine {
             labelHi = "OTP / CVV या पासवर्ड मांगने का प्रयास",
             category = "financial",
             weight = 32,
-            regex = Regex("(?i)(share\s+(your\s+)?(otp|cvv|pin|password)|verify\s+.*(otp|cvv)|send\s+otp|otp\s+batayein)")
+            regex = Regex("""(?i)(share\s+(your\s+)?(otp|cvv|pin|password)|verify\s+.*(otp|cvv)|send\s+otp|otp\s+batayein)""")
         ),
         RuleSpec(
             id = "lottery_job_lure",
@@ -61,7 +59,7 @@ object ScamDetectorEngine {
             labelHi = "लॉटरी इनाम या टेलीग्राम पार्ट-टाइम जॉब झांसा",
             category = "financial",
             weight = 30,
-            regex = Regex("(?i)(won\s+(a\s+)?(lottery|prize|jackpot)|processing\s+fee|earn\s+\d+\s*(daily|per\s+day)|telegram\s+.*task|prepaid\s+task|free\s+recharge\s+.*forward)")
+            regex = Regex("""(?i)(won\s+(a\s+)?(lottery|prize|jackpot)|processing\s+fee|earn\s+\d+\s*(daily|per\s+day)|telegram\s+.*task|prepaid\s+task|free\s+recharge\s+.*forward)""")
         ),
         RuleSpec(
             id = "govt_police_fear",
@@ -69,11 +67,11 @@ object ScamDetectorEngine {
             labelHi = "नकली पुलिस / कस्टम / टैक्स धमकी",
             category = "impersonation",
             weight = 30,
-            regex = Regex("(?i)(customs\s+parcel\s+held|illegal\s+package|pay\s+penalty|cbi\s+officer|trai\s+disconnect|income\s+tax\s+refund\s+approved)")
+            regex = Regex("""(?i)(customs\s+parcel\s+held|illegal\s+package|pay\s+penalty|cbi\s+officer|trai\s+disconnect|income\s+tax\s+refund\s+approved)""")
         )
     )
 
-    private val safeOtpGuardRegex = Regex("(?i)(do\s+not\s+share\s+(this\s+)?otp|never\s+asks?\s+for\s+otp|otp\s+kisi\s+ke\s+saath\s+share\s+na\s+karein|available\s+balance|pnr\s+\d+)")
+    private val safeOtpGuardRegex = Regex("""(?i)(do\s+not\s+share\s+(this\s+)?otp|never\s+asks?\s+for\s+otp|otp\s+kisi\s+ke\s+saath\s+share\s+na\s+karein|available\s+balance|pnr\s+\d+)""")
 
     fun analyze(text: String): ScanResult {
         val cleaned = text.trim()

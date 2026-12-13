@@ -70,7 +70,7 @@ class SatarkViewModel : ViewModel() {
         val result = ScamDetectorEngine.analyze(text)
         val timeLabel = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
         // Privacy-by-default: retain masked preview only, never raw personal message
-        val masked = text.take(28).replace(Regex("\d"), "*") + if (text.length > 28) "..." else ""
+        val masked = text.take(28).replace(Regex("""\d"""), "*") + if (text.length > 28) "..." else ""
         val entry = ScanHistoryItem(
             id = UUID.randomUUID().toString(),
             timestampLabel = timeLabel,

@@ -41,8 +41,8 @@ object UrlHomoglyphInspector {
         'с' to 'c', 'у' to 'y', 'х' to 'x', 'і' to 'i'
     )
 
-    private val ipHostRegex = Regex("^\d{1,3}(\.\d{1,3}){3}$")
-    private val urlExtractRegex = Regex("(https?://[^\s]+|(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:/[^\s]*)?)")
+    private val ipHostRegex = Regex("""^\d{1,3}(\.\d{1,3}){3}$""")
+    private val urlExtractRegex = Regex("""(https?://[^\s]+|(?:www\.)?[a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:/[^\s]*)?)""")
 
     fun extractUrls(text: String): List<String> =
         urlExtractRegex.findAll(text).map { it.value.trimEnd('.', ',', ')', ']') }.distinct().toList()
